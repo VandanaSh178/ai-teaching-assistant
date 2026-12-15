@@ -48,10 +48,10 @@ class DocumentOut(BaseModel):
 
 # ---------- Chat / RAG ----------
 class AskRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=4000)
     document_ids: Optional[List[int]] = None  # restrict search to specific docs; None = all accessible docs
-    conversation_id: Optional[int] = None
-    top_k: int = 5
+    conversation_id: Optional[int] = Field(default=None, gt=0)
+    top_k: int = Field(default=5, ge=1, le=20)
 
 
 class SourceCitation(BaseModel):
